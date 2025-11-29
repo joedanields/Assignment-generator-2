@@ -12,7 +12,7 @@ import techCommunityLogo from '../assets/ips.webp';
 const Template = () => {
   // Assignment details (fixed)
   const ASSIGNMENT_DETAILS = {
-    title: 'Assignment 1',
+    title: 'Assignment 2',
     courseTitle: 'Python Programming',
     courseCode: '24UCS171',
     totalMarks: 40,
@@ -22,47 +22,60 @@ const Template = () => {
 
   // Questions data
   const QUESTIONS = [
-    {
-      id: 1,
-      title: "Tuition Fee Calculation",
-      description: "A student needs to calculate their final tuition fees after accounting for fixed costs and scholarships. Write a program that uses variables for each fixed input value, calculates the initial_total (Base Tuition + Technology Fee), and then determines the final_amount_due (Initial Total - Scholarship Amount).",
-      concept: "Variable, Assignment, Output (VAO)",
-      input: "Use the following fixed values internally (No user input required for this question):\n• Base Tuition: $4,500.00\n• Technology Fee: $150.00\n• Scholarship Amount: $800.00",
-      output: "Print the calculated Initial Total Due and the Final Amount Due, clearly labeled and formatted to two decimal places."
-    },
-    {
-      id: 2,
-      title: "Box Volume Calculation",
-      description: "A piece of cardboard is cut and folded into an open-top box. The calculation of the final volume depends on following a precise sequence of steps. Write a program that takes the initial side length and the corner cut size as input, and then implements the following sequence of steps to find the volume:\n1. Receive the two inputs (initial_side and cut_size).\n2. Calculate Length and Width: L = initial_side - (2 × cut_size).\n3. Set Height H = cut_size.\n4. Calculate Volume: V = L × W × H.",
-      concept: "Sequence",
-      input: "Two lines of input, each containing a floating-point number: the initial side length and the cut size.",
-      output: "Print the final box_volume clearly labeled and formatted to two decimal places."
-    },
-    {
-      id: 3,
-      title: "Grade Determination",
-      description: "Write a program using if-elif-else statements to take a numerical score as input and assign the corresponding letter grade based on the college's standard scale. The program must be able to handle any valid score from 0 to 100.\n\nGrading Scale:\n• Score is 90 or greater: A\n• Score is 80 or greater (but less than 90): B\n• Score is 70 or greater (but less than 80): C\n• Score is 60 or greater (but less than 70): D\n• Score is less than 60: F",
-      concept: "Conditionals (if/elif/else)",
-      input: "A single integer, representing the student's numerical score (0-100).",
-      output: "A single line of output stating the assigned letter grade (e.g., \"Assigned Grade: C\")."
-    },
-    {
-      id: 4,
-      title: "Compound Interest Projection",
-      description: "You need to project how a savings account balance will grow monthly over a two-year period (24 months) using compound interest. Write a program that uses a loop (iteration) to simulate the 24 months of growth. Use an if-conditional inside the loop to check the month number and report the accumulated balance specifically at the end of Year 1 (Month 12) and Year 2 (Month 24).",
-      concept: "Iteration (Loop)",
-      input: "Two lines of input, each containing a floating-point number:\n• The initial principal amount.\n• The monthly interest rate (as a decimal, e.g., 0.005).",
-      output: "Two lines of output, showing the accumulated balance after 12 months and 24 months, clearly labeled and formatted to two decimal places."
-    },
-    {
-      id: 5,
-      title: "Simple Interest Function",
-      description: "Define a reusable function named calculate_simple_interest that takes the Principal (P), Annual Rate (R), and Time in years (T) as arguments. The function must return the calculated simple interest (I = P × R × T). The main part of the program must take the values for P, R, and T as input from the user, call the defined function with the user's input, and print the result.",
-      concept: "Functions",
-      input: "Three lines of input, each containing a floating-point number: Principal (P), Annual Rate (R), and Time in years (T).",
-      output: "A single line of output showing the calculated interest, clearly labeled and formatted to two decimal places."
-    }
-  ];
+  {
+    id: 1,
+    title: "Square of Even Numbers Using List Comprehension",
+    description: "Write a program that takes a list of integers as input and creates a new list containing the squares of only the even numbers using list comprehension. This demonstrates the concise syntax for creating lists with conditional logic.",
+    concept: "List Comprehension",
+    input: "First line contains an integer n (number of elements), followed by n space-separated integers.",
+    output: "Print the list of squared even numbers.",
+    sampleInput: "5\n2 3 4 5 6",
+    sampleOutput: "Squared Even Numbers: [4, 16, 36]"
+  },
+  {
+    id: 2,
+    title: "Word Counter from Text File",
+    description: "Write a program that reads a text file and counts the total number of words in it. The program should handle file operations using open(), read the contents, and close the file properly. Create a file named sample.txt with some content before running the program.",
+    concept: "Reading & Writing Text Files",
+    input: "No user input required. The program should read from a file named sample.txt in the same directory.",
+    output: "Print the total word count from the file.",
+    sampleInput: "N/A",
+    sampleOutput: "Total words in file: 42"
+  },
+  {
+    id: 3,
+    title: "Division with Exception Handling",
+    description: "Write a program that takes two numbers as input and performs division. Implement proper exception handling to catch ZeroDivisionError when the user tries to divide by zero, and ValueError when non-numeric input is provided. Use try-except blocks to handle these specific exceptions.",
+    concept: "Introduction to Exception Handling",
+    input: "Two lines of input, each containing a number (integer or float).",
+    output: "Print the division result or an appropriate error message.",
+    sampleInput: "10\n2",
+    sampleOutput: "Result: 5.00",
+    sampleInput2: "10\n0",
+    sampleOutput2: "Error: Cannot divide by zero!"
+  },
+  {
+    id: 4,
+    title: "File and Directory Operations",
+    description: "Write a program that uses the os module to list all files and subdirectories in a given directory path, and counts the total number of files (not directories). The program should use os.listdir() and os.path.isfile() functions.",
+    concept: "os Module (File & Directory Ops)",
+    input: "A single line containing the directory path (use '.' for current directory).",
+    output: "Print the list of all items and the total file count.",
+    sampleInput: ".",
+    sampleOutput: "Items in directory: ['assignment.py', 'data', 'sample.txt', 'report.pdf']\nTotal files: 3\nTotal directories: 1"
+  },
+  {
+    id: 5,
+    title: "Parse and Display JSON Student Data",
+    description: "Write a program that creates a JSON string containing a student record with nested structure (name, age, courses list, and grades dictionary), then parses it using the json module. The program should load the JSON data and display specific information in a formatted way.",
+    concept: "json Module (Parsing and Nested Structures)",
+    input: "No user input required. Use the following JSON structure internally:\n{\"name\": \"Rajesh Kumar\", \"age\": 20, \"courses\": [\"Python\", \"Data Science\", \"Machine Learning\"], \"grades\": {\"Python\": 95, \"Data Science\": 88, \"Machine Learning\": 92}}",
+    output: "Parse and display the student's name, number of courses, and average grade.",
+    sampleInput: "N/A",
+    sampleOutput: "Student Name: Rajesh Kumar\nNumber of Courses: 3\nAverage Grade: 91.67\nCourses Enrolled: Python, Data Science, Machine Learning"
+  }
+]
+;
   
   // State for form fields
   const [formData, setFormData] = useState({
